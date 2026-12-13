@@ -1,9 +1,9 @@
-# Otonom Forklift(AGV)
-Bu proje, Mergen PArs elektronik görevi kapsamında Tinkercad Circuits üzerinde tasarlanmış ve simüle edilmiştir.
+# Otonom Forklift (AGV)
+Bu proje, Mergen Pars elektronik görevi kapsamında Tinkercad Circuits üzerinde tasarlanmış ve simüle edilmiştir.
 
 ## Bağlantılar
-https://www.tinkercad.com/things/iyTG2CoMpuT-agvodev/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=89FGUIQNh3-7Qeo2BKQRsKoQwcNDX2E1czbT3ZJ6Sco
-./AGV_Odev.mp4 (github içinden gösterilmiyor indirip bakabilirsiniz.)
+* **Tinkercad Devre Linki:** [Tinkercad Projesini Görüntüle](https://www.tinkercad.com/things/iyTG2CoMpuT-agvodev/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=89FGUIQNh3-7Qeo2BKQRsKoQwcNDX2E1czbT3ZJ6Sco)
+* **Simülasyon Videosu:** [AGV_Odev.mp4](./AGV_Odev.mp4) *(GitHub önizlemesi açılmazsa "View raw" seçeneğine tıklayarak indirebilirsiniz.)*
 
 ## Devre Nasıl Çalışır?
 
