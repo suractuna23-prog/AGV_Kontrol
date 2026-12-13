@@ -3,20 +3,20 @@ Bu proje, Mergen PArs elektronik görevi kapsamında Tinkercad Circuits üzerind
 
 ## Bağlantılar
 https://www.tinkercad.com/things/iyTG2CoMpuT-agvodev/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=89FGUIQNh3-7Qeo2BKQRsKoQwcNDX2E1czbT3ZJ6Sco
-./AGV_Odev.mp4
+./AGV_Odev.mp4 (github içinden gösterilmiyor indirip bakabilirsiniz.)
 
-## Devre Nasıl Çalışır? (Teknik Açıklama)
+## Devre Nasıl Çalışır?
 
 Bu devrede Arduino Uno, L293D motor sürücü entegresi, DC motor, iki adet PushButton ve hız kontrolü için bir potansiyometre kullanılmıştır.
 
-1. Güç Yönetimi ve Motor Sürücü (L293D):
-Arduino'nun dijital pinleri bir DC motorun ihtiyaç duyduğu yüksek akımı doğrudan karşılayamaz. Bu nedenle kontrol ve güç katları birbirinden ayrılmıştır. L293D entegresinin iç mantık devresi Arduino'nun **5V** hattından (`Power 1`), DC motorun güç katı ise harici bir **9V pilden** (`Power 2`) beslenir. İki güç kaynağının aynı 0V referansını paylaşması için **ortak toprak (Common Ground)** bağlantısı yapılmıştır.
+**1. Güç Yönetimi ve Motor Sürücü (L293D):**
+Arduino'nun dijital pinleri bir DC motorun ihtiyaç duyduğu yüksek akımı doğrudan karşılayamaz. Bu nedenle kontrol ve güç katları birbirinden ayrılmıştır. L293D entegresinin iç mantık devresi Arduino'nun 5V hattından (Power 1), DC motorun güç katı ise harici bir 9V pilden (Power 2) beslenir. İki güç kaynağının aynı 0V referansını paylaşması için ortak toprak bağlantısı yapılmıştır.
 
 **2. Buton Okuma ve Acil Durdurma (E-Stop) Güvenlik Mantığı:**
-Başlat (Pin 2) ve Acil Durdur (Pin 3) butonları, harici direnç karmaşasını azaltmak için Arduino'nun dahili **`INPUT_PULLUP`** dirençleriyle bağlanmıştır. Güvenlik gereği sistem başlangıçta durgun (`motorCalisiyor = false`) başlar. Acil Durdur butonu, Arduino Uno'nun donanımsal kesme (**Hardware Interrupt**) destekleyen **Pin 3**'üne bağlanmıştır. Bu sayede motor çalışırken Acil Durdur butonuna basıldığı anda işlemci `loop()` döngüsünü beklemeden anında kesmeye girer, motorun gücünü keser ve Başlat butonuna tekrar basılana kadar motorun çalışmasını engeller.
+Başlat (Pin 2) ve Acil Durdur (Pin 3) butonları, harici direnç karmaşasını azaltmak için Arduino'nun dahili **`INPUT_PULLUP`** dirençleriyle bağlanmıştır. Güvenlik gereği sistem başlangıçta durgun (`motorCalisiyor = false`) başlar. Acil Durdur butonu, Arduino Uno'nun donanımsal kesme (**Hardware Interrupt**) destekleyen Pin 3'üne bağlanmıştır. Bu sayede motor çalışırken Acil Durdur butonuna basıldığı anda işlemci `loop()` döngüsünü beklemeden anında kesmeye girer, motorun gücünü keser ve Başlat butonuna tekrar basılana kadar motorun çalışmasını engeller.
 
 **3. Hız Kontrolü (Bonus – PWM ve Potansiyometre):**
-Arduino'nun `A0` analog pinine bağlı potansiyometreden okunan `0–1023` aralığındaki gerilim değeri, `map()` fonksiyonu ile `0–255` aralığına ölçeklenir. Elde edilen bu değer, L293D'nin `Enable 1,2` bacağına bağlı **Pin ~9 (PWM)** üzerinden gönderilerek motor hızı kademeli olarak ayarlanır.
+Arduino'nun `A0` analog pinine bağlı potansiyometreden okunan `0–1023` aralığındaki gerilim değeri, `map()` fonksiyonu ile `0–255` aralığına ölçeklenir. Elde edilen bu değer, L293D'nin `Enable 1,2` bacağına bağlı Pin ~9 (PWM) üzerinden gönderilerek motor hızı kademeli olarak ayarlanır.
 
 ## Pin Bağlantı Tablosu
 
