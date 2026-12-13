@@ -1,16 +1,15 @@
-# Otonom Forklift (AGV) – DC Motor Kontrol ve Acil Durdurma Sistemi
-
-Bu proje, **Mergen Pars – TEKNOFEST Sanayide Robotik Uygulamalar (AGV)** sıfırdan başlayan elektronik görevi kapsamında Tinkercad Circuits üzerinde tasarlanmış ve simüle edilmiştir.
+# Otonom Forklift(AGV)
+Bu proje, Mergen PArs elektronik görevi kapsamında Tinkercad Circuits üzerinde tasarlanmış ve simüle edilmiştir.
 
 ## Bağlantılar
 https://www.tinkercad.com/things/iyTG2CoMpuT-agvodev/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard&sharecode=89FGUIQNh3-7Qeo2BKQRsKoQwcNDX2E1czbT3ZJ6Sco
-* **1 Dakikalık Çalışma Videosu:** [Simülasyon Videosunu İzle](BURAYA_VIDEO_LINKINI_YAPISTIR)
+./AGV_Odev.mp4
 
 ## Devre Nasıl Çalışır? (Teknik Açıklama)
 
-Bu devrede bir **Arduino Uno**, bir **L293D motor sürücü entegresi**, bir **DC motor**, iki adet **buton (Başlat ve Acil Durdur)** ve bonus olarak hız kontrolü için bir **potansiyometre** kullanılmıştır.
+Bu devrede Arduino Uno, L293D motor sürücü entegresi, DC motor, iki adet PushButton ve hız kontrolü için bir potansiyometre kullanılmıştır.
 
-**1. Güç Yönetimi ve Motor Sürücü (L293D):**
+1. Güç Yönetimi ve Motor Sürücü (L293D):
 Arduino'nun dijital pinleri bir DC motorun ihtiyaç duyduğu yüksek akımı doğrudan karşılayamaz. Bu nedenle kontrol ve güç katları birbirinden ayrılmıştır. L293D entegresinin iç mantık devresi Arduino'nun **5V** hattından (`Power 1`), DC motorun güç katı ise harici bir **9V pilden** (`Power 2`) beslenir. İki güç kaynağının aynı 0V referansını paylaşması için **ortak toprak (Common Ground)** bağlantısı yapılmıştır.
 
 **2. Buton Okuma ve Acil Durdurma (E-Stop) Güvenlik Mantığı:**
